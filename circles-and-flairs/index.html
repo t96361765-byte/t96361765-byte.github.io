@@ -3,57 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b0d10">
+<meta name="theme-color" content="#ffffff">
 <title>Circles &amp; Flairs | Humanoid gymnastics from monocular video</title>
 <meta name="description" content="Explore how human gymnastics videos become Unitree R1 motion references. Inspect one flair, compare support displacement, and watch MuJoCo tracking and generation demos.">
 <meta property="og:title" content="Circles &amp; Flairs">
 <meta property="og:description" content="Generating humanoid circles and flairs on a gymnastics mushroom from monocular video.">
-<meta property="og:image" content="https://t96361765-byte.github.io/circles-and-flairs/media/reference.png">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:image" content="https://t96361765-byte.github.io/circles-and-flairs/media/r1-comparison.png">
+<link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="fonts/space-grotesk.woff2">
 <link rel="preload" as="image" href="motion/f859.webp">
-<link rel="stylesheet" href="style.css">
-<script defer src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script defer src="app.js?v=2"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 4q0-2 2-1l14 8q1.6 1 0 2L7 21q-2 1-2-1Z"/></symbol>
 <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4.8" d="M7 4v16M17 4v16"/></symbol>
-<symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
 <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
 <symbol id="trail" viewBox="0 0 24 24"><path d="M4 5c16-4 24 5 8 8S0 23 18 19"/><circle cx="3" cy="5" r="2" fill="currentColor"/><circle cx="19" cy="19" r="2" fill="currentColor"/></symbol>
 <symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
-<symbol id="cam" viewBox="0 0 24 24"><path d="M3 7h3l2-3h7l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></symbol>
-<symbol id="bot" viewBox="0 0 24 24"><path d="M3 8l9-5 9 5v10l-9 4-9-4ZM12 12v10M3 8l9 4 9-4"/></symbol>
-<symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v5m0 12v5M1 12h5m12 0h5"/></symbol>
-<symbol id="signal" viewBox="0 0 24 24"><path d="M2 12h4l3-9 5 18 3-9h5"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v17M5 13l7 7 7-7"/></symbol>
+<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.1" ry="9.5"/><path d="M3 12h18"/></symbol>
+<symbol id="paper" viewBox="0 0 24 24"><path d="M14 2H5a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V8ZM14 2v6h6M8 12h8m-8 4h6"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="video" viewBox="0 0 24 24"><rect x="2" y="4.7" width="20" height="14.6" rx="4"/><path d="M10 9v6l5-3z" fill="currentColor" stroke-width="1"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M3 12h18M12 3v18"/></symbol>
+<symbol id="minus" viewBox="0 0 24 24"><path d="M3 12h18"/></symbol>
 </svg>
 <header><div class="wrap top">
-<a href="#overview" class="brand" aria-label="Circles and Flairs"><img src="icon.svg" alt="" width="40" height="40"><span>R1 <b>Gymnastics</b></span></a>
-<nav aria-label="Sections"><a href="#overview" class="active" data-cn="概览">Overview</a><a href="#method" data-cn="方法">Method</a><a href="#results" data-cn="结果">Results</a><a href="#demos" data-cn="演示">Demos</a></nav>
-<div class="utility">
-<button id="lang" aria-label="Switch language / 切换语言"><span>EN</span><i>/</i><span>中文</span></button>
-<a class="github" href="https://github.com/t96361765-byte/t96361765-byte.github.io" target="_blank" rel="noopener" aria-label="Website source on GitHub" title="Website source on GitHub"><svg viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.1.79-.25.79-.56v-2.16c-3.24.7-3.92-1.38-3.92-1.38-.53-1.34-1.3-1.7-1.3-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.21 1.79 1.21 1.04 1.78 2.73 1.26 3.39.96.1-.75.41-1.26.74-1.55-2.58-.29-5.3-1.29-5.3-5.74 0-1.27.46-2.31 1.2-3.12-.11-.29-.51-1.48.12-3.08 0 0 .98-.32 3.2 1.19a11.1 11.1 0 0 1 5.8 0c2.21-1.51 3.19-1.19 3.19-1.19.64 1.6.24 2.79.12 3.08a4.5 4.5 0 0 1 1.2 3.12c0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></svg></a>
-</div>
+<a href="#overview" class="brand" aria-label="R1 Gymnastics"><img src="icon.svg?v=2" alt="" width="42" height="42">R1 Gymnastics</a>
+<nav aria-label="Sections"><a href="#overview" class="active" data-cn="概览">Overview</a><a href="#demos" data-cn="仿真演示">Demos</a><a href="#method" data-cn="研究框架">Framework</a><a href="#results" data-cn="实验评估">Evaluation</a></nav>
+<button id="lang" aria-label="Switch language / 切换语言"><svg><use href="#globe"/></svg><span>EN</span><i>/</i><span>中文</span></button>
 </div></header>
 <main>
 <section id="overview" class="hero">
 <div class="grid"></div>
 <div class="wrap hero-in">
 <div class="headline">
-<div class="kicker" data-cn="人形机器人运动研究">Humanoid motion research</div>
-<h1>Circles<br><em>&amp;</em> Flairs</h1>
-<p class="lead" data-cn="从单目视频生成人形机器人在体操蘑菇器械上的并腿全旋与托马斯全旋动作。">Generating Humanoid Circles and Flairs on a Gymnastics Mushroom from Monocular Video</p>
-<div class="actions"><button class="primary" id="watch"><svg><use href="#play"/></svg><span data-cn="观看演示">Watch demos</span></button>
-<a class="outline" href="#method"><svg><use href="#layers"/></svg><span data-cn="研究方法">Explore method</span></a></div>
+<div class="eyebrow"><i></i><span data-cn="人形机器人运动研究">Humanoid Motion Research</span></div>
+<h1>Circles<br><em>&amp;</em> <span>Flairs</span></h1>
+<p class="lead" data-cn="从单目视频生成 R1 在体操蘑菇上的&#10;并腿全旋与托马斯全旋动作">Generating Humanoid Circles and Flairs on a Gymnastics Mushroom from Monocular Video</p>
+<div class="actions"><a class="primary" href="#demos"><svg><use href="#play"/></svg><span data-cn="观看仿真">Watch demos</span></a>
+<a class="outline" href="#method"><span data-cn="研究框架">Framework</span><svg><use href="#arrow"/></svg></a></div>
+<div id="resources" aria-label="Project resources">
+<a role="link" aria-disabled="true" data-resource="arxiv"><svg><use href="#paper"/></svg><span><b>arXiv</b><small data-cn="即将开放">Coming soon</small></span></a>
+<a role="link" aria-disabled="true" data-resource="code"><svg><use href="#code"/></svg><span><b>Code</b><small data-cn="即将开放">Coming soon</small></span></a>
+<a role="link" aria-disabled="true" data-resource="video"><svg><use href="#video"/></svg><span><b>Video</b><small data-cn="即将开放">Coming soon</small></span></a>
+</div>
 </div>
 <div class="viewer" id="viewer" role="group" aria-label="R1 flair reference animation">
-<div class="halo"></div>
 <div class="stage" id="stage">
 <canvas id="orbits" aria-hidden="true"></canvas>
 <img id="pose" src="motion/f859.webp" alt="Unitree R1 balancing on one fist while performing a flair" width="1400" height="1120" fetchpriority="high">
 </div>
-<div class="instrument"><span class="corner"></span><b data-cn="R1 参考动作">R1 REFERENCE</b><span> / </span><span data-cn="托马斯全旋">FLAIR</span></div>
+<div class="instrument"><i></i><span data-cn="R1 参考轨迹">R1 REFERENCE</span><span class="dash"></span>50 Hz</div>
 <div class="display">
 <button class="run" id="animate" aria-label="Play motion"><svg><use href="#play"/></svg></button>
 <div class="scrub"><div id="meter"></div><input type="range" aria-label="Frame within one flair" min="0" max="54" value="42" id="frame"></div>
@@ -65,59 +68,102 @@
 </div>
 </div>
 </section>
+
 <section class="band" aria-label="Study scope"><dl class="wrap">
 <div><dt data-cn="单目视频">Monocular videos</dt><dd>40</dd></div>
 <div><dt data-cn="R1 参考轨迹">R1 references</dt><dd>120</dd></div>
 <div><dt data-cn="组合动作序列">Composed sequences</dt><dd>100</dd></div>
-<div><dt data-cn="完整旋转圈数">Full revolutions</dt><dd>1,696</dd></div>
+<div><dt data-cn="组合序列中的完整圈数">Scripted revolutions</dt><dd>1,696</dd></div>
 </dl></section>
-<section id="method" class="block wrap">
-<div class="kicker" data-cn="研究方法">Method</div>
-<h2 data-cn="从单目视频到机器人动作">From video to robot motion</h2>
-<p class="intro" data-cn="全旋时，双腿绕器械摆动，双手交替支撑。如何保留运动员的节奏，让机器人每次换手都能落回有限的盘面？">As the legs sweep around the mushroom, each new hand placement must fit on a small disk. How can a robot preserve the gymnast’s rhythm while keeping its fists on the apparatus?</p>
+<section id="demos" class="block wrap">
+<div class="kicker"><span>01</span><b data-cn="仿真演示">Simulation</b></div>
+<h2 data-cn="R1 的全旋动作跟踪与生成">Tracking and generation in MuJoCo</h2>
+<p class="intro" data-cn="双腿绕盘摆动时，R1 必须在有限的盘面上交替落拳。前两段展示参考动作跟踪，后两段展示动作风格与转速指令。以下均为仿真示例，实机验证尚未完成。">R1 alternates between fists on a narrow disk as its legs sweep past the rim. The first two clips show reference tracking. The next two illustrate changes in movement style and speed. Hardware validation is pending.</p>
+<div id="films"></div>
+</section>
+<section id="method" class="block tint">
+<div class="wrap">
+<div class="kicker"><span>02</span><b data-cn="研究框架">Framework</b></div>
+<h2 data-cn="从单目视频到 R1 全旋动作">From monocular video to robot motion</h2>
+<p class="intro" data-cn="运动员以手掌支撑，R1 则以拳面支撑。我们把蘑菇器械简化为位姿已知的圆柱，用配对模板保留摆腿和换手的节奏，再根据机器人臂长与拳面形状重新求解落拳位置。">A gymnast supports their weight on open palms. R1 uses closed fists. We model the mushroom as a cylinder with a known pose and pair human and robot templates to preserve the timing of leg sweeps and hand exchanges. Each body uses its own reach and hand geometry to meet the disk.</p>
+<figure>
+<button class="figure" type="button" aria-haspopup="dialog" data-caption="Motion transfer, tracking and generation" data-caption-cn="动作迁移、跟踪与生成"><img loading="lazy" decoding="async" src="media/framework.png" alt="A. Motion transfer from video to R1. B. MLP tracking teacher. C. Proposed residual diffusion training. D. Proposed closed-loop generation." width="2880" height="1808"><span><svg><use href="#expand"/></svg><b data-cn="放大图示">Enlarge figure</b></span></button>
+<figcaption><b data-cn="图 1">Fig. 1</b><span data-cn="（a）和（b）展示参考轨迹构建与跟踪教师。（c）和（d）为拟议的残差扩散训练与闭环生成方案。右下角照片展示实机平台。仿真片段用于说明任务，拟议控制器的性能仍待评估。">Panels (a) and (b) show how we construct and track a reference. Panels (c) and (d) describe the proposed residual diffusion and closed-loop generation stages. The R1 photograph shows the experimental setup. The simulation clips illustrate the task. Evaluation of the proposed controller is pending.</span></figcaption>
+</figure>
 <div class="method-layout">
 <div class="choices" id="choices"></div>
 <div class="experiment">
 <div class="film">
 <canvas id="human" aria-label="Paired 2D keypoints and fitted 3D body motion"></canvas>
+<div id="residual" hidden>
+<div class="expression"><span>A⁰<small data-cn="教师目标">Teacher target</small></span>−<span>B<small data-cn="基础目标">Base target</small></span>=<span>r<small data-cn="目标残差">Target residual</small></span></div>
+<p data-cn="训练时，对修正量进行编码并加噪，再由 Transformer 根据当前状态与动作指令学习去噪。">During training, the Transformer learns to denoise the encoded correction given the robot state and motion command.</p>
+</div>
 <video id="stepfilm" hidden muted playsinline loop preload="none"></video>
 </div>
 <div class="caption"><button id="methodplay" aria-label="Pause example"><svg><use href="#pause"/></svg></button><span id="methodcaption"></span><span id="freq"></span></div>
 </div>
 </div>
-</section>
-<section class="block results" id="results">
-<div class="wrap"><div class="kicker" data-cn="离线几何评估">Offline evaluation</div>
-<h2 data-cn="支撑拳在盘面上移动了多远？">How far does a supporting fist move?</h2>
-<p class="intro" data-cn="40 段视频各重定向到三种盘面高度。对每条轨迹，测量单拳支撑期间接触区域和拳面的切向运动，取各支撑段中的最大平面位移。">Each of the 40 videos yields a reference at three disk heights. For each reference, we measure the largest displacement during single-fist support, accounting for both the contact patch and motion along the fist surface.</p>
+</div></section>
+
+<section class="block results wrap" id="results">
+<div class="kicker"><span>03</span><b data-cn="离线几何与时序评估">Offline evaluation</b></div>
+<h2 data-cn="拳面贴近盘面，支撑点仍会移动">A fist can stay near the disk and still drift</h2>
+<p class="intro" data-cn="在半径 19 cm、高 32 cm 的同一圆柱上，五种方法将相同的七段人体动作重定向到 R1。以 50 Hz 比较 141 个单手支撑段，分别考察拳面高度和水平移动。">We retarget the same seven motions to R1 with five methods on a disk of radius 19 cm and height 32 cm. Across 141 single-hand intervals sampled at 50 Hz, we measure horizontal travel separately from height error.</p>
+<div class="comparison">
+<div class="result-copy"><h3 data-cn="单手支撑期间的水平移动">Horizontal excursion during support</h3>
+<p data-cn="本方法的水平移动量在 141 个支撑段中均小于四种基线。OmniRetarget 在其中 139 段的峰值高度误差更小。仅约束高度，无法保证拳面在水平方向保持稳定。">Our references have less horizontal motion than all four baselines in every interval. OmniRetarget has a smaller peak height error in 139 of 141 intervals. A small height error alone leaves the fist free to move sideways.</p>
+</div>
+<div class="bars" role="group" aria-label="Median horizontal excursion in millimeters">
+<div class="bars-head"><span data-cn="方法">Method</span><span data-cn="水平移动量中位数 (mm) ↓">Median excursion (mm) ↓</span></div>
+<div class="bar"><span>GMR</span><i style="--v:99.66666666666667%"></i><strong>119.60</strong></div>
+<div class="bar"><span>OmniRetarget</span><i style="--v:73.87500000000001%"></i><strong>88.65</strong></div>
+<div class="bar"><span>UMR</span><i style="--v:51.26666666666667%"></i><strong>61.52</strong></div>
+<div class="bar"><span>HOI-Retarget</span><i style="--v:32.28333333333334%"></i><strong>38.74</strong></div>
+<div class="bar"><span data-cn="本方法">Ours</span><i style="--v:7.841666666666667%"></i><strong>9.41</strong></div>
+</div></div>
+<p class="note" data-cn="先对每段视频内的各单撑段取中位数，再对七段视频取中位数。即使拳面未触盘，该段也计入。结果描述离线轨迹的几何特性，不能据此判断实际承重或实机滑移。">We take the median over intervals in each clip, then the median across clips. Intervals in which the fist misses the disk are included. These measurements describe offline geometry. They cannot establish load transfer or physical slip.</p>
+<figure class="paper-example">
+<button class="figure" type="button" aria-haspopup="dialog" data-caption="A single left-hand support interval" data-caption-cn="一个左手支撑段的五种重定向结果"><img loading="lazy" decoding="async" src="media/r1-comparison.png" alt="Five retargeted R1 poses and the height and radius of the left fist patch in one 19-frame interval." width="2440" height="924"><span><svg><use href="#expand"/></svg><b data-cn="放大图示">Enlarge figure</b></span></button>
+<figcaption><b data-cn="图 2">Fig. 2</b><span data-cn="以 V3 的一个 19 帧左手支撑段为例。橙线显示左拳最低区域相对盘面的径向位置与高度。图中位移还包括绕轴方向的运动，数值仅对应本段。">One 19-frame interval of left-hand support in clip V3. The orange traces show the radius and height of the lowest patch on the fist. Excursion also includes travel around the disk axis. The values here apply to this interval alone.</span></figcaption>
+</figure>
+<div class="divider"></div>
+<h3 class="sub" data-cn="三种盘面高度下，最差支撑段改善了多少？">How much does the worst interval improve?</h3>
+<p class="intro" data-cn="40 条视频分别生成 32、36 和 40 cm 三种高度的 R1 参考轨迹。我们取每条轨迹中水平移动量最大的单撑段，考察优化前后的变化。">Each of 40 videos yields one R1 reference at each of three disk heights. Here we select the single-hand interval with the largest excursion in each reference and compare it before and after refinement.</p>
 <div class="report">
 <div><div class="tabs" id="heights" role="group" aria-label="Disk height"><button data-height="0" aria-pressed="true" data-cn="全部">All</button><button data-height="32">32 cm</button><button data-height="36">36 cm</button><button data-height="40">40 cm</button></div>
-<div class="measure" aria-live="polite"><div><strong id="after">16.45</strong> mm</div><span data-cn="优化后最大支撑位移的中位数">Median after refinement</span>
+<div class="measure" aria-live="polite"><div><strong id="after">16.45</strong> mm</div><span data-cn="最终轨迹最大支撑位移的中位数">Median worst-case excursion</span>
 <p id="desc"></p></div></div>
-<div class="plot"><div class="key"><span data-cn="初始轨迹">Initial</span><span data-cn="优化后">Refined</span><span data-cn="20 mm 阈值">20 mm limit</span></div>
+<div class="plot"><div class="key"><span data-cn="初始轨迹">Initial</span><span data-cn="最终轨迹">Final</span><span data-cn="20 mm 阈值">20 mm limit</span></div>
 <div class="plotarea"><canvas id="chart" aria-label="Worst support displacement by reference in millimeters"></canvas><output class="tip" id="plotTip" hidden></output></div>
 <p data-cn="每列对应同一条参考轨迹，按初始位移由小到大排序。">Each pair represents one reference, ordered by initial displacement.</p></div>
 </div>
+
 <div class="finding">
 <div><h3 data-cn="两次换手等于一圈吗？">Do two hand exchanges make a circle?</h3>
-<p data-cn="转体全旋中，躯干相对双腿多转一周。在 100 条组合序列中，以脚踝绕盘的相位计数，共有 1,696 圈。若每两个单手支撑段计一圈，将得到 1,823 圈，恰好多计 127 圈，对应 127 个转体段。">In a spindle, the torso makes an extra turn relative to the legs. Across 100 composed sequences, ankle phase gives 1,696 revolutions. Counting pairs of single-hand support intervals gives 1,823, one extra for each of the 127 spindle segments.</p></div>
+<p data-cn="转体时，躯干相对双腿多转一周。我们在 40 cm 高的盘面上，用 9 条源视频的片段组合出 100 条动作序列。按右踝绕盘计数共 1,696 圈，若将每两个单手支撑段记作一圈，则得到 1,823 圈。127 个转体段各多计一圈。">During a spindle, the torso makes an extra turn relative to the legs. We assembled 100 sequences from nine source clips on the 40 cm disk. The right ankle completes 1,696 revolutions. Pairing single-hand support intervals gives 1,823, one extra count for each of the 127 spindle segments.</p>
+</div>
 <div class="timeline"><div class="timeline-title"><strong data-cn="14 圈组合参考">14-revolution reference</strong><span class="mono">50 Hz</span></div><div id="cycles"></div>
 <canvas id="sequence" aria-label="Ankle separation and left and right fist proximity over 14 revolutions"></canvas>
 <input type="range" min="0" max="760" value="216" id="time" aria-label="Explore the reference at 50 Hz">
 <div id="seqInfo"></div></div>
 </div>
-</div></section>
-<section id="demos" class="block wrap">
-<div class="kicker" data-cn="仿真演示">Simulation</div>
-<h2 data-cn="动作跟踪与生成">Tracking and generation</h2>
-<p class="intro" data-cn="在 MuJoCo 中观察 R1 如何跟踪参考动作，再比较两种动作指令下的生成示例。这些视频展示仿真行为，实机验证尚未完成。">Watch R1 track a motion reference in MuJoCo, then compare two command settings for generation. These clips show simulated behavior. Hardware validation is pending.</p>
-<div id="films"></div>
 </section>
+
 </main>
-<footer><div class="wrap"><a href="#overview" class="brand"><img src="icon.svg" alt="" width="31" height="31">Circles &amp; Flairs</a><a href="https://github.com/t96361765-byte/t96361765-byte.github.io/tree/main/circles-and-flairs" target="_blank" rel="noopener" data-cn="网站源码">Website source</a><a href="#overview" data-cn="返回顶部">Back to top</a></div></footer>
+<footer><div class="wrap"><a href="#overview" class="brand"><img src="icon.svg?v=2" alt="" width="31" height="31">Circles &amp; Flairs</a><a href="https://github.com/t96361765-byte/t96361765-byte.github.io/tree/main/circles-and-flairs" target="_blank" rel="noopener" data-cn="网站源码">Website source</a><a href="#overview" data-cn="返回顶部">Back to top</a></div></footer>
 <dialog id="screen" aria-labelledby="movieTitle">
 <div class="light-head"><strong id="movieTitle"></strong><button aria-label="Close" id="close"><svg><use href="#x"/></svg></button></div>
 <video controls playsinline loop muted id="movie"></video>
 <div id="reelTabs"></div><p id="reelText"></p>
+</dialog>
+
+<dialog id="figureView" aria-labelledby="figName">
+<div class="light-head"><strong id="figName"></strong>
+<button id="out" aria-label="Zoom out"><svg><use href="#minus"/></svg></button>
+<button id="fit">100%</button>
+<button id="in" aria-label="Zoom in"><svg><use href="#plus"/></svg></button>
+<button id="figClose" aria-label="Close figure"><svg><use href="#x"/></svg></button></div>
+<div id="viewport" tabindex="0"><img id="fullFig" alt=""></div>
 </dialog>
 </body></html>
